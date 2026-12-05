@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1422"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="فكّها 3D"><meta name="author" content="khader abo salha"><meta name="description" content="فكّها - تحديات تحرير الحلقات ثلاثية الأبعاد">
+<title>فكّها | UNLOCK 3D</title>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand"><img class="brand-icon" src="./icons/icon-192.png" alt="" width="43" height="43"><div><b>فكّها</b><small>UNLOCK 3D</small></div></div>
+    <div class="top-stats"><span>⭐ <b id="total-stars">0</b>/60</span><span>🏆 <b id="completed-count">0</b>/20</span></div>
+    <button id="sound-toggle" class="icon-btn" aria-label="تشغيل أو إيقاف الصوت">🔊</button><button id="settings-btn" class="icon-btn" aria-label="الإعدادات">⚙️</button>
+  </header>
+  <main class="main-grid">
+    <section class="play-area">
+      <div class="scene-head"><div><span class="tag" id="difficulty-tag">سهل</span><h1 id="puzzle-title">الحلقة والوتد</h1></div><div class="level-count">المرحلة <b id="level-number">01</b><small> من 20</small></div></div>
+      <div class="scene-wrap"><div id="scene" aria-label="مجسم اللغز ثلاثي الأبعاد"></div>
+        <div class="scene-message" id="scene-message">اسحب الحلقة الذهبية عبر نقاط المسار بالترتيب</div>
+        <div class="view-tools"><button id="view-left" title="تدوير">↶</button><button id="view-right" title="تدوير">↷</button><button id="view-reset" title="إعادة زاوية العرض">⌖</button><button id="undo-btn" title="تراجع عن آخر سحبة">↩</button></div>
+        <div class="drag-badge">اسحب الحلقة • اسحب الخلفية لتدوير المشهد</div>
+      </div>
+      <div class="under-scene"><div class="progress-info"><span>خطوات الحل</span><b id="step-label">0 / 2</b></div><div class="progress"><i id="step-progress"></i></div></div>
+    </section>
+    <aside class="side">
+      <div class="section-label">مهمتك</div><p id="puzzle-description"></p>
+      <div class="metrics"><div><small>الحركات</small><b id="moves">0</b></div><div><small>الوقت</small><b id="timer">00:00</b></div><div><small>الصعوبة</small><b id="difficulty-name">سهل</b></div></div><div class="record-line">أفضل نتيجة: <b id="best-record">—</b></div>
+      <div class="actions"><button class="btn gold" id="hint-btn">💡 تلميح</button><button class="btn dark" id="restart-btn">⟲ إعادة</button></div>
+      <div id="hint-box" class="hint-box" hidden></div>
+      <div class="section-label levels-title">خريطة المراحل <span>20 لغزاً</span></div>
+      <div class="level-grid" id="level-grid"></div>
+      <div class="side-note">الإصدار 3.0 • احفظ أفضل أوقاتك، تراجع عن السحبات الخاطئة، واستخدم لوحة المفاتيح أو اللمس. أنجز المراحل لتحصل على 3 نجوم.</div>
+    </aside>
+  </main>
+  <footer><span>فكّها © 2026 • khader abo salha</span><span>صُممت للمس واللعب على الهاتف والكمبيوتر</span></footer>
+</div>
+<div class="overlay" id="win-overlay" hidden><div class="result-card"><div class="trophy">🏆</div><span class="section-label">إنجاز جديد</span><h2>أحسنت! تم تحرير الحلقة</h2><p id="result-subtitle">حللت اللغز بنجاح.</p><div class="earned-stars" id="earned-stars">★★★</div><div class="result-actions"><button class="btn dark" id="replay-btn">إعادة المرحلة</button><button class="btn gold" id="next-btn">المرحلة التالية ←</button></div></div></div>
+<div class="overlay" id="settings-overlay" hidden><div class="result-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <img class="settings-logo" src="./icons/icon-192.png" alt="فكّها 3D" width="72" height="72">
+  <h2 id="settings-title">الإعدادات</h2>
+  <div class="settings-row"><span>الصوت</span><button class="btn dark" id="settings-sound-btn"><span id="settings-sound">مفعّل</span></button></div>
+  <div class="settings-row"><span>التقدم المحفوظ</span><button class="btn dark" id="reset-progress">إعادة ضبط</button></div>
+  <div class="dev-box"><div class="section-label">المطوّر</div><b class="dev-name">khader abo salha</b><a class="dev-mail" href="mailto:mankhader@gmail.com">mankhader@gmail.com</a><small>فكّها 3D • الإصدار 3.1</small></div>
+  <button class="btn gold settings-close" id="settings-close">إغلاق</button>
+</div></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+<script type="module" src="/src/main.js"></script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
